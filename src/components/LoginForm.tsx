@@ -81,10 +81,6 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
     router.refresh();
   }
 
-  async function handleGoogleLogin() {
-    await signIn("google", { callbackUrl: safeCallback });
-  }
-
   return (
     <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xs">
       <h1 className="text-2xl font-bold text-slate-900">Sign In</h1>
@@ -164,20 +160,6 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
           {isSubmitting ? "Signing in..." : "Sign In"}
         </button>
       </form>
-
-      <div className="my-6 flex items-center gap-3">
-        <div className="h-px flex-1 bg-slate-200" />
-        <span className="text-xs uppercase text-slate-400">or</span>
-        <div className="h-px flex-1 bg-slate-200" />
-      </div>
-
-      <button
-        type="button"
-        onClick={handleGoogleLogin}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-      >
-        Continue with Google
-      </button>
 
       <p className="mt-6 text-center text-sm text-slate-600">
         Don&apos;t have an account?{" "}
